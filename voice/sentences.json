@@ -1,0 +1,119 @@
+{
+ "full_duration": 67.216792,
+ "sentence_sum_raw": 69.453791,
+ "scale": 0.9677915493482566,
+ "sentences": [
+  {
+   "sentence": "Half a million artillery shells exploded in New Jersey, and somehow nobody died.",
+   "start": 0.0,
+   "end": 4.404,
+   "duration": 4.404,
+   "words": 13
+  },
+  {
+   "sentence": "It was the eleventh of January, nineteen seventeen, at Kingsland, now part of Lyndhurst.",
+   "start": 4.404,
+   "end": 8.95,
+   "duration": 4.547,
+   "words": 14
+  },
+  {
+   "sentence": "America was still neutral in the First World War, but the Canadian Car and Foundry plant made three million shells a month for Britain and Russia.",
+   "start": 8.95,
+   "end": 15.161,
+   "duration": 6.21,
+   "words": 26
+  },
+  {
+   "sentence": "Fourteen hundred workers filled and cleaned shells across forty-odd buildings, behind fences and guards.",
+   "start": 15.161,
+   "end": 19.908,
+   "duration": 4.748,
+   "words": 14
+  },
+  {
+   "sentence": "In Building Thirty, workers cleaned shells with gasoline-soaked cloths on spinning machines.",
+   "start": 19.908,
+   "end": 24.398,
+   "duration": 4.49,
+   "words": 12
+  },
+  {
+   "sentence": "That afternoon, fire broke out at one workbench.",
+   "start": 24.398,
+   "end": 26.88,
+   "duration": 2.482,
+   "words": 8
+  },
+  {
+   "sentence": "Switchboard operator Tessie McNamara stayed at her post, calling every building: get out, or go up.",
+   "start": 26.88,
+   "end": 31.8,
+   "duration": 4.92,
+   "words": 16
+  },
+  {
+   "sentence": "Workers streamed across the frozen Hackensack River and up Valley Brook Avenue.",
+   "start": 31.8,
+   "end": 35.573,
+   "duration": 3.773,
+   "words": 12
+  },
+  {
+   "sentence": "Ten minutes later, the first great explosion shook the plant.",
+   "start": 35.573,
+   "end": 38.858,
+   "duration": 3.285,
+   "words": 10
+  },
+  {
+   "sentence": "Luckily, the warning had emptied the buildings.",
+   "start": 38.858,
+   "end": 41.139,
+   "duration": 2.282,
+   "words": 7
+  },
+  {
+   "sentence": "Unluckily, the factory became a four-hour bombardment, heard in New York City.",
+   "start": 41.139,
+   "end": 45.228,
+   "duration": 4.088,
+   "words": 12
+  },
+  {
+   "sentence": "About five hundred thousand three-inch shells discharged, wrecking the plant and tearing up railway tracks.",
+   "start": 45.228,
+   "end": 50.09,
+   "duration": 4.862,
+   "words": 15
+  },
+  {
+   "sentence": "Think of one match in a warehouse of fireworks: the first flame is small, but every box lights the next.",
+   "start": 50.09,
+   "end": 55.268,
+   "duration": 5.178,
+   "words": 20
+  },
+  {
+   "sentence": "Investigators suspected German sabotage, though a commission later found no German agent caused the fire, and Germany eventually paid claims without admitting guilt.",
+   "start": 55.268,
+   "end": 62.539,
+   "duration": 7.271,
+   "words": 23
+  },
+  {
+   "sentence": "The plant was gone.",
+   "start": 62.539,
+   "end": 64.419,
+   "duration": 1.88,
+   "words": 4
+  },
+  {
+   "sentence": "Tessie had stayed, so fourteen hundred people could leave.",
+   "start": 64.419,
+   "end": 67.217,
+   "duration": 2.798,
+   "words": 9
+  }
+ ]
+}

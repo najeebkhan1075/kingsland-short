@@ -1,0 +1,11 @@
+{
+ "duration_s": 67.217,
+ "flash": [268, 272],
+ "fps": 30,
+ "note": "1 hook factory distant explosions golden, 2 setting workers gate shell stacks, 3 Building 30 benches fire, 4 Tessie switchboard, 5 evacuation frozen river first explosion, 6 empty plant bombardment town watches, 7 fireworks warehouse match analogy, 8 inquiry sabotage commission, 9 ruins chimney wreath golden",
+ "shots": [
+  {"id":1,"a":0,"b":268},{"id":2,"a":268,"b":597},{"id":3,"a":597,"b":806},
+  {"id":4,"a":806,"b":954},{"id":5,"a":954,"b":1166},{"id":6,"a":1166,"b":1503},
+  {"id":7,"a":1503,"b":1658},{"id":8,"a":1658,"b":1876},{"id":9,"a":1876,"b":2017}
+ ]
+}
