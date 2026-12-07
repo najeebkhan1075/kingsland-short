@@ -1,0 +1,100 @@
+name: Render Kingsland Explosion (2K)
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    name: range ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - { name: "00", start: 0, end: 99 }
+          - { name: "01", start: 100, end: 199 }
+          - { name: "02", start: 200, end: 299 }
+          - { name: "03", start: 300, end: 399 }
+          - { name: "04", start: 400, end: 499 }
+          - { name: "05", start: 500, end: 599 }
+          - { name: "06", start: 600, end: 699 }
+          - { name: "07", start: 700, end: 799 }
+          - { name: "08", start: 800, end: 899 }
+          - { name: "09", start: 900, end: 999 }
+          - { name: "10", start: 1000, end: 1099 }
+          - { name: "11", start: 1100, end: 1199 }
+          - { name: "12", start: 1200, end: 1299 }
+          - { name: "13", start: 1300, end: 1399 }
+          - { name: "14", start: 1400, end: 1499 }
+          - { name: "15", start: 1500, end: 1599 }
+          - { name: "16", start: 1600, end: 1699 }
+          - { name: "17", start: 1700, end: 1799 }
+          - { name: "18", start: 1800, end: 1899 }
+          - { name: "19", start: 1900, end: 2016 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install dependencies
+        working-directory: remotion
+        run: npm ci
+      - name: Install Chrome Headless Shell
+        working-directory: remotion
+        run: |
+          npx remotion browser ensure
+          BIN=$(find ~/.cache/remotion -name chrome-headless-shell -type f 2>/dev/null | head -1 || true)
+          if [ -n "$BIN" ]; then echo "CHROME_BIN=$BIN" >> "$GITHUB_ENV"; echo "chrome: $BIN"; fi
+      - name: Render frames ${{ matrix.start }}-${{ matrix.end }} (env mode, jpeg)
+        working-directory: remotion
+        env:
+          CHUNK_START: ${{ matrix.start }}
+          CHUNK_END: ${{ matrix.end }}
+          SCALE: "1.3333"
+        run: node scripts/render-frames.mjs
+      - name: Verify frame count
+        working-directory: remotion
+        run: |
+          GOT=$(ls out/frames/*.jpeg | wc -l | tr -dc '0-9')
+          echo "frames=$GOT"
+          test "$GOT" = "$(( ${{ matrix.end }} - ${{ matrix.start }} + 1 ))"
+      - name: Upload frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.name }}
+          path: remotion/out/frames/
+          retention-days: 7
+  stitch:
+    name: stitch + mux + QA
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the audio mix exists
+        run: |
+          test -f audio/mix.wav || { echo "ERROR: audio/mix.wav not built yet"; exit 1; }
+      - name: Download all frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Stitch image2, mux audio, QA
+        run: |
+          python3 -m pip install -q numpy pillow
+          GOT=$(ls frames/*.jpeg | wc -l | tr -dc '0-9'); echo "total frames=$GOT"; test "$GOT" = "2017"
+          ffmpeg -y -v error -framerate 30 -i frames/%05d.jpeg -c:v libx264 -crf 16 -pix_fmt yuv420p silent.mp4
+          ffmpeg -y -v error -i silent.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k kingsland-video.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate -of default=nw=1 kingsland-video.mp4
+          python3 remotion/scripts/short_qa.py kingsland-video.mp4 out/kingsland/qa shots.json
+      - name: Upload final mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: kingsland-final
+          path: kingsland-video.mp4
+          retention-days: 7
